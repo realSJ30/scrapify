@@ -1,26 +1,47 @@
 import { Container } from "@/components/ui";
-import { FeatureCard, type FeatureCardProps } from "./FeatureCard";
+import { FeatureCard, type FeatureItem } from "./FeatureCard";
 
-const features: FeatureCardProps[] = [
+const features: FeatureItem[] = [
   {
+    id: "instagram",
     title: "Instagram",
-    highlight: "Post",
+    highlight: "Post Scraper",
     description:
-      "Pull profiles, captions, engagement counts, and media URLs from any public Instagram account. Build audience datasets in minutes.",
+      "Pull profiles, captions, engagement counts, and media URLs from any public Instagram account.",
+    specs: [
+      { label: "Source", value: "Profiles" },
+      { label: "Depth", value: "Posts" },
+      { label: "Export", value: "JSON" },
+      { label: "Schedule", value: "Live" },
+    ],
     preview: <InstagramPreview />,
   },
   {
+    id: "ecommerce",
     title: "E-commerce",
     highlight: "Listings",
     description:
-      "Monitor prices, stock, and product details across storefronts. Schedule runs and export clean JSON ready for analysis.",
+      "Monitor prices, stock, and product details across storefronts. Schedule runs and export clean JSON.",
+    specs: [
+      { label: "Source", value: "Stores" },
+      { label: "Fields", value: "Custom" },
+      { label: "Export", value: "CSV" },
+      { label: "Runs", value: "Cron" },
+    ],
     preview: <ProductPreview />,
   },
   {
+    id: "jobs",
     title: "Job",
     highlight: "Boards",
     description:
-      "Aggregate open roles across platforms with titles, salaries, locations, and timestamps — filtered the way you need.",
+      "Aggregate open roles across platforms with titles, salaries, locations, and timestamps.",
+    specs: [
+      { label: "Source", value: "Boards" },
+      { label: "Depth", value: "Roles" },
+      { label: "Export", value: "API" },
+      { label: "Filter", value: "Rules" },
+    ],
     preview: <JobPreview />,
   },
 ];
@@ -40,15 +61,8 @@ export function Features() {
           </p>
         </header>
 
-        <div className="mt-20 space-y-24">
-          {features.map((feature, index) => (
-            <div
-              key={feature.title}
-              className={index % 2 === 1 ? "lg:[&>article]:flex-row-reverse" : ""}
-            >
-              <FeatureCard {...feature} />
-            </div>
-          ))}
+        <div className="mt-16">
+          <FeatureCard items={features} />
         </div>
       </Container>
     </section>
@@ -57,61 +71,55 @@ export function Features() {
 
 function InstagramPreview() {
   return (
-    <div className="space-y-3">
+    <div className="flex h-full flex-col gap-2">
       <div className="flex items-center gap-2">
-        <span className="h-8 w-8 rounded-full bg-gradient-to-br from-brand to-accent-pink" />
-        <div className="flex flex-col">
-          <span className="text-xs font-semibold text-fg">scrapyfi</span>
-          <span className="text-[10px] text-fg-subtle">Dublin, Ireland</span>
+        <span className="h-5 w-5 rounded-full bg-gradient-to-br from-brand to-accent-pink" />
+        <div className="flex flex-col leading-none">
+          <span className="text-[10px] font-semibold text-fg">scrapyfi</span>
+          <span className="text-[8px] text-fg-subtle">Dublin, Ireland</span>
         </div>
       </div>
-      <div className="aspect-square w-full rounded-md bg-gradient-to-br from-surface-muted to-border-strong" />
-      <div className="flex gap-3 text-fg-muted">
+      <div className="flex-1 rounded bg-gradient-to-br from-surface-muted to-border-strong" />
+      <div className="flex gap-2 text-fg-muted">
         <DotIcon />
         <DotIcon />
         <DotIcon />
       </div>
-      <p className="text-[10px] leading-relaxed text-fg-subtle">
-        22 likes · harvest captions, likes, comments and profile metadata in one
-        clean export.
-      </p>
     </div>
   );
 }
 
 function ProductPreview() {
   return (
-    <div className="space-y-2">
-      <div className="grid grid-cols-2 gap-2">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div
-            key={i}
-            className="space-y-2 rounded-md border border-border bg-surface p-2"
-          >
-            <div className="aspect-square rounded bg-surface-muted" />
-            <div className="h-1.5 w-3/4 rounded-full bg-border-strong" />
-            <div className="h-1.5 w-1/2 rounded-full bg-brand/80" />
-          </div>
-        ))}
-      </div>
+    <div className="grid h-full grid-cols-2 gap-2">
+      {Array.from({ length: 4 }).map((_, i) => (
+        <div
+          key={i}
+          className="flex flex-col gap-1 rounded border border-border bg-surface-raised p-1.5"
+        >
+          <div className="aspect-square rounded bg-surface-muted" />
+          <div className="h-0.5 w-2/3 rounded-full bg-border-strong" />
+          <div className="h-0.5 w-1/2 rounded-full bg-brand/80" />
+        </div>
+      ))}
     </div>
   );
 }
 
 function JobPreview() {
   return (
-    <div className="space-y-2">
+    <div className="flex h-full flex-col gap-1.5">
       {Array.from({ length: 4 }).map((_, i) => (
         <div
           key={i}
-          className="flex items-center gap-3 rounded-md border border-border bg-surface p-2"
+          className="flex items-center gap-2 rounded border border-border bg-surface-raised p-1.5"
         >
-          <div className="h-6 w-6 rounded bg-brand/80" />
+          <div className="h-3 w-3 rounded bg-brand/80" />
           <div className="flex-1 space-y-1">
-            <div className="h-1.5 w-2/3 rounded-full bg-border-strong" />
-            <div className="h-1.5 w-1/3 rounded-full bg-surface-muted" />
+            <div className="h-0.5 w-2/3 rounded-full bg-border-strong" />
+            <div className="h-0.5 w-1/3 rounded-full bg-surface-muted" />
           </div>
-          <div className="h-5 w-12 rounded-full bg-surface-muted" />
+          <div className="h-2 w-6 rounded-full bg-surface-muted" />
         </div>
       ))}
     </div>
@@ -120,7 +128,14 @@ function JobPreview() {
 
 function DotIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5}>
+    <svg
+      viewBox="0 0 24 24"
+      className="h-3 w-3"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      aria-hidden
+    >
       <circle cx="12" cy="12" r="9" />
     </svg>
   );
