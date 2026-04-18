@@ -7,12 +7,14 @@
   --color-brand-soft: #fab38a;
   --color-brand-ring: rgba(243, 137, 84, 0.35);
 
-  /* === Surfaces === */
-  --color-surface: #0d1421;
-  --color-surface-raised: #141c2e;
-  --color-surface-muted: #1c2538;
-  --color-border: #222c42;
-  --color-border-strong: #2e3a55;
+  /* === Surfaces ===
+     Surface tuned to match the hero illustration's ambient dark navy
+     so the image's edges blend seamlessly into the page. */
+  --color-surface: #181c28;
+  --color-surface-raised: #1d2230;
+  --color-surface-muted: #262c3d;
+  --color-border: #2b3246;
+  --color-border-strong: #3a435b;
 
   /* === Text === */
   --color-fg: #f5f7fa;
