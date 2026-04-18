@@ -1,2 +1,1 @@
-export {};
-
+export { LogoMark, Wordmark } from "./Logo";
